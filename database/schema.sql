@@ -1,0 +1,37 @@
+CREATE DATABASE food_management;
+
+USE food_management;
+
+CREATE TABLE users (
+id INT AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(100),
+email VARCHAR(100) UNIQUE,
+password VARCHAR(255),
+role VARCHAR(20) DEFAULT 'user',
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE foods (
+id INT AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(100),
+description TEXT,
+price DECIMAL(10,2),
+category VARCHAR(50),
+image_url TEXT,
+rating FLOAT DEFAULT 0
+);
+
+CREATE TABLE orders (
+id INT AUTO_INCREMENT PRIMARY KEY,
+user_id INT,
+total_price DECIMAL(10,2),
+status VARCHAR(50) DEFAULT 'pending',
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE order_items (
+id INT AUTO_INCREMENT PRIMARY KEY,
+order_id INT,
+food_id INT,
+quantity INT
+);
