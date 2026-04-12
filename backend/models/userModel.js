@@ -1,42 +1,33 @@
-import bcrypt from "bcryptjs"
-import store from "../config/db.js"
-
-const adminEmail = "admin@foodms.com"
-const adminExists = store.users.some((user) => user.email === adminEmail)
-
-if (!adminExists) {
-	store.users.push({
-		id: store.sequences.userId++,
-		name: "System Admin",
-		email: adminEmail,
-		password: bcrypt.hashSync("Admin@123", 10),
-		role: "admin",
-		created_at: new Date().toISOString(),
-	})
-}
+import db from "../config/db.js"
 
 export const createUser = ({ name, email, password, role = "user" }) => {
-	const user = {
-		id: store.sequences.userId++,
-		name,
-		email,
-		password,
-		role,
-		created_at: new Date().toISOString(),
-	}
+  const stmt = db.prepare(
+    `INSERT INTO users (name, email, password, role)
+     VALUES (?, ?, ?, ?)`
+  )
+  const result = stmt.run(name, email, password, role)
 
-	store.users.push(user)
-	return user
+  return {
+    id: result.lastInsertRowid,
+    name,
+    email,
+    role,
+    created_at: new Date().toISOString(),
+  }
 }
 
 export const findUserByEmail = (email) => {
-	return store.users.find((user) => user.email.toLowerCase() === email.toLowerCase())
+  return db
+    .prepare(`SELECT * FROM users WHERE LOWER(email) = LOWER(?)`)
+    .get(email)
 }
 
 export const findUserById = (id) => {
-	return store.users.find((user) => user.id === Number(id))
+  return db.prepare(`SELECT * FROM users WHERE id = ?`).get(id)
 }
 
 export const listUsers = () => {
-	return store.users.map(({ password, ...user }) => user)
+  return db
+    .prepare(`SELECT id, name, email, role, created_at FROM users`)
+    .all()
 }
