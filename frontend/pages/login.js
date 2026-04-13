@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { useState } from "react";
 import { saveSession, request } from "../src/services/api";
 import styles from "./Auth.module.css";
 
 export default function LoginPage() {
+  const router = useRouter();
   const [form, setForm] = useState({ email: "", password: "" });
   const [message, setMessage] = useState("Use admin@foodms.com / Admin@123 for admin login.");
 
@@ -15,7 +17,7 @@ export default function LoginPage() {
         body: JSON.stringify(form),
       });
       saveSession(result.token, result.user);
-      setMessage(`Welcome ${result.user.name}`);
+      router.push("/");
       setForm({ email: "", password: "" });
     } catch (error) {
       setMessage(error.message);
