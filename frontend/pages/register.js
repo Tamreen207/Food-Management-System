@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { useState } from "react";
 import { request, saveSession } from "../src/services/api";
 import styles from "./Auth.module.css";
 
 export default function RegisterPage() {
+  const router = useRouter();
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [message, setMessage] = useState("Create a new account");
 
@@ -15,7 +17,7 @@ export default function RegisterPage() {
         body: JSON.stringify(form),
       });
       saveSession(result.token, result.user);
-      setMessage("Registration successful");
+      router.push("/");
       setForm({ name: "", email: "", password: "" });
     } catch (error) {
       setMessage(error.message);

@@ -1,37 +1,41 @@
-CREATE DATABASE food_management;
-
-USE food_management;
-
 CREATE TABLE users (
-id INT AUTO_INCREMENT PRIMARY KEY,
-name VARCHAR(100),
-email VARCHAR(100) UNIQUE,
-password VARCHAR(255),
-role VARCHAR(20) DEFAULT 'user',
-created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT,
+  email TEXT UNIQUE,
+  password TEXT,
+  role TEXT DEFAULT 'user',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE foods (
-id INT AUTO_INCREMENT PRIMARY KEY,
-name VARCHAR(100),
-description TEXT,
-price DECIMAL(10,2),
-category VARCHAR(50),
-image_url TEXT,
-rating FLOAT DEFAULT 0
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT,
+  description TEXT,
+  price REAL,
+  category TEXT,
+  image_url TEXT,
+  rating REAL DEFAULT 0,
+  is_available INTEGER DEFAULT 1,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE orders (
-id INT AUTO_INCREMENT PRIMARY KEY,
-user_id INT,
-total_price DECIMAL(10,2),
-status VARCHAR(50) DEFAULT 'pending',
-created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER,
+  total_price REAL,
+  status TEXT DEFAULT 'pending',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY(user_id) REFERENCES users(id)
 );
 
 CREATE TABLE order_items (
-id INT AUTO_INCREMENT PRIMARY KEY,
-order_id INT,
-food_id INT,
-quantity INT
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  order_id INTEGER,
+  food_id INTEGER,
+  name TEXT,
+  unit_price REAL,
+  quantity INTEGER,
+  line_total REAL,
+  FOREIGN KEY(order_id) REFERENCES orders(id),
+  FOREIGN KEY(food_id) REFERENCES foods(id)
 );
